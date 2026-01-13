@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مفكّرة الحنان الوهيبي</title>
+  <meta name="description" content="مفكّرة الحنان الوهيبي — ملاحظات، مهام، ألبوم صور، تقويم، وعدّ تنازلي" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#7c4ecb" />
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen hidden">
+    <div class="lock-card">
+      <h2>🔒 حماية بكلمة مرور</h2>
+      <p class="muted">أدخلي الـPIN لفتح المفكّرة</p>
+      <input id="pinInput" type="password" placeholder="ادخلي الـPIN" />
+      <div class="actions">
+        <button id="unlockBtn" class="primary">فتح</button>
+        <button id="clearPinBtn" class="secondary">إزالة القفل</button>
+      </div>
+      <p id="lockMsg" class="error"></p>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="brand">
+      <img src="assets/icons/icon-192.png" alt="أيقونة كيك وورد" class="logo" />
+      <div>
+        <h1>مفكّرة الحنان الوهيبي</h1>
+      </div>
+    </div>
+
+    <div class="recipient">
+      <label for="greetingText" class="greet-label">رسالة خواتك شذى و رغد:</label>
+      <input id="greetingText" type="text" />
+      <button id="saveGreeting" class="primary">حفظ</button>
+    </div>
+    <p id="greetingPreview" class="greeting-preview"></p>
+
+    <div class="countdown card">
+      <h3>🎂 العدّ التنازلي ليوم ميلادك القادم</h3>
+      <div class="count-grid">
+        <div><span id="cd-days">0</span><small>يوم</small></div>
+        <div><span id="cd-hours">0</span><small>ساعة</small></div>
+        <div><span id="cd-mins">0</span><small>دقيقة</small></div>
+        <div><span id="cd-secs">0</span><small>ثانية</small></div>
+      </div>
+      <div class="field">
+        <label for="birthdayDate">تاريخ يوم الميلاد:</label>
+        <input id="birthdayDate" type="date" />
+        <button id="saveBirthday" class="secondary">حفظ التاريخ</button>
+        <button id="enableBirthdayNotify" class="secondary">تنبيه يوم الميلاد</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="notes">📝 ملاحظات</button>
+    <button class="tab-btn" data-tab="tasks">✅ مهامي خلال السنة</button>
+    <button class="tab-btn" data-tab="photos">📸 ألبوم الصور</button>
+    <button class="tab-btn" data-tab="calendar">🗓️ التقويم</button>
+    <button class="tab-btn" data-tab="settings">⚙️ الإعدادات</button>
+  </nav>
+
+  <main>
+    <section id="tab-notes" class="tab active">
+      <h2>الملاحظات</h2>
+      <form id="noteForm" class="card">
+        <div class="field">
+          <label for="noteTitle">عنوان الملاحظة</label>
+          <input id="noteTitle" type="text" required placeholder="مثال: أفكار للسنة الجديدة" />
+        </div>
+        <div class="field">
+          <label for="noteCategory">التصنيف</label>
+          <input id="noteCategory" type="text" placeholder="مثال: شخصي، دراسة، سفر" />
+        </div>
+        <div class="field">
+          <label for="noteContent">النص</label>
+          <textarea id="noteContent" rows="4" required placeholder="اكتبي بحرية…"></textarea>
+        </div>
+        <button type="submit" class="primary">إضافة</button>
+      </form>
+      <div class="filters">
+        <button data-cat="all" class="chip active">كل التصنيفات</button>
+        <div id="noteCats" class="chips"></div>
+      </div>
+      <div id="notesList" class="list"></div>
+    </section>
+
+    <section id="tab-tasks" class="tab">
+      <h2>المهام خلال السنة</h2>
+      <form id="taskForm" class="card">
+        <div class="field">
+          <label for="taskTitle">عنوان المهمة</label>
+          <input id="taskTitle" type="text" required placeholder="مثال: تعلم مهارة جديدة" />
+        </div>
+        <div class="field">
+          <label for="taskDue">تاريخ الاستحقاق</label>
+          <input id="taskDue" type="date" />
+        </div>
+        <button type="submit" class="primary">إضافة</button>
+      </form>
+      <div class="filters">
+        <button data-filter="all" class="chip active">الكل</button>
+        <button data-filter="open" class="chip">غير مكتملة</button>
+        <button data-filter="done" class="chip">مكتملة</button>
+      </div>
+      <div id="tasksList" class="list"></div>
+    </section>
+
+    <section id="tab-photos" class="tab">
+      <h2>ألبوم الصور</h2>
+      <form id="photoForm" class="card">
+        <div class="field">
+          <label for="photoFiles">رفع صور</label>
+          <input id="photoFiles" type="file" accept="image/*" multiple />
+        </div>
+        <div class="field">
+          <label for="photoTitle">عنوان (اختياري)</label>
+          <input id="photoTitle" type="text" placeholder="مثال: يوم الميلاد" />
+        </div>
+        <button type="submit" class="primary">حفظ الصور</button>
+      </form>
+      <div id="photosGrid" class="grid"></div>
+    </section>
+
+    <section id="tab-calendar" class="tab">
+      <h2>التقويم الشهري</h2>
+      <div class="card">
+        <div class="calendar-controls">
+          <button id="prevMonth" class="secondary">⟵ الشهر السابق</button>
+          <div id="calTitle" class="cal-title"></div>
+          <button id="nextMonth" class="secondary">الشهر التالي ⟶</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div id="dayDetails" class="day-details"></div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="tab">
+      <h2>الإعدادات</h2>
+
+      <div class="card">
+        <h3>🧾 بيانات الحنان</h3>
+        <div class="grid-2">
+          <div class="field"><label for="prName">الاسم</label><input id="prName" type="text" placeholder="الحنان الوهيبي" /></div>
+          <div class="field"><label for="prDob">تاريخ الميلاد</label><input id="prDob" type="date" /></div>
+          <div class="field"><label for="prAge">العمر</label><input id="prAge" type="text" placeholder="يُحسب تلقائيًا من تاريخ الميلاد" disabled /></div>
+          <div class="field"><label for="prFavColor">اللون المفضّل</label><input id="prFavColor" type="text" placeholder="بنفسجي" /></div>
+          <div class="field"><label for="prHobbies">الهوايات</label><input id="prHobbies" type="text" placeholder="قراءة، تصوير، سفر…" /></div>
+          <div class="field"><label for="prCity">المدينة</label><input id="prCity" type="text" placeholder="مثال: مسقط" /></div>
+        </div>
+        <div class="actions"><button id="saveProfile" class="secondary">حفظ البيانات</button></div>
+        <p id="profileMsg" class="muted"></p>
+      </div>
+
+      <div class="card">
+        <h3>🎨 الثيمات</h3>
+        <div class="field">
+          <label for="themeSelect">اختاري ثيم:</label>
+          <select id="themeSelect">
+            <option value="violet-1">بنفسجي 1</option>
+            <option value="violet-2">بنفسجي 2</option>
+            <option value="violet-3">بنفسجي داكن</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="switch">
+            <input id="themeToggle" type="checkbox">
+            <span class="slider"></span>
+          </label>
+          <span>الوضع الليلي</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔒 الحماية</h3>
+        <div class="field">
+          <label for="setPin">تعيين/تغيير PIN</label>
+          <input id="setPin" type="password" placeholder="أدخلي PIN من 4-8 أرقام" />
+          <button id="savePin" class="secondary">حفظ الـPIN</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>☁️ مزامنة Firebase (اختياري)</h3>
+        <p class="hint">أدخلي إعدادات مشروع Firebase للمزامنة عبر الأجهزة.</p>
+        <div class="grid-2">
+          <div class="field"><label>apiKey</label><input id="fbApiKey" type="text" /></div>
+          <div class="field"><label>authDomain</label><input id="fbAuthDomain" type="text" /></div>
+          <div class="field"><label>projectId</label><input id="fbProjectId" type="text" /></div>
+          <div class="field"><label>storageBucket</label><input id="fbStorageBucket" type="text" /></div>
+          <div class="field"><label>appId</label><input id="fbAppId" type="text" /></div>
+        </div>
+        <div class="actions">
+          <button id="initFirebase" class="secondary">تهيئة</button>
+          <button id="syncNow" class="secondary">مزامنة الآن</button>
+        </div>
+        <p id="syncMsg" class="muted"></p>
+      </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2026 — صُمّم بحب 🎀</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+</body>
+</html>
